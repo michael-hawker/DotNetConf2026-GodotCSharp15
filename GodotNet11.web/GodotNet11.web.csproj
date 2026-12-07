@@ -11,6 +11,7 @@
         <!-- Keep host namespaces uniform with the desktop host (whose
              '.2dog' assembly name is not a valid namespace). -->
         <RootNamespace>GodotNet11.Web</RootNamespace>
+        <SelfContained>true</SelfContained>
     </PropertyGroup>
     <!-- Godot project location: the parent directory (hosts are nested inside
          the Godot project, hidden from the Godot editor by their .gdignore) -->
@@ -18,6 +19,10 @@
         <GodotProjectDir>..</GodotProjectDir>
         <TwoDogRemoveDuplicateGodotAnalyzers>true</TwoDogRemoveDuplicateGodotAnalyzers>
     </PropertyGroup>
+    
+    <ItemGroup>
+        <HostConfig Include="browser" Host="browser"/>
+    </ItemGroup>
 
     <ItemGroup>
         <!-- TwoDogWebBoot.cs is compiled by the GAME project (see the root
