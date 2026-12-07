@@ -4,5 +4,12 @@
     <BuildType Name="ExportDebug" />
     <BuildType Name="ExportRelease" />
   </Configurations>
+  <Project Path="GodotNet11.avalonia/GodotNet11.avalonia.csproj">
+    <BuildType Project="Debug" />
+  </Project>
   <Project Path="GodotNet11.csproj" />
+  <Project Path="GodotNet11.web/GodotNet11.web.csproj">
+    <BuildType Project="Debug" />
+    <Build Project="false" />
+  </Project>
 </Solution>
