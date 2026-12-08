@@ -25,6 +25,7 @@
         <PackageReference Include="Avalonia.Wayland" Version="$(TwoDogAvaloniaVersion)"/>
         <PackageReference Include="Avalonia.Themes.Fluent" Version="$(TwoDogAvaloniaVersion)"/>
         <PackageReference Include="Avalonia.Fonts.Inter" Version="$(TwoDogAvaloniaVersion)"/>
+        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     </ItemGroup>
 
     <ItemGroup>

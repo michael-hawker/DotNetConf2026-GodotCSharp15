@@ -2,23 +2,36 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using CommunityToolkit.Mvvm.Messaging;
+using GodotNet11.Helpers;
 using twodog;
 
 namespace GodotNet11;
 
 public partial class Overlay : UserControl
 {    
-    private GodotSession? _session;
+    private IMessenger? _messenger;
     
     public Overlay()
     {
         InitializeComponent();
     }
+    
+    public void Attach(IMessenger messenger)
+    {
+        _messenger = messenger;
+        _messenger.Register<LogMessage>(this, OnLogMessageReceived);
+    }
+
+    private void OnLogMessageReceived(object sender, LogMessage message)
+    {
+        LogText.Text += $"{message.Message}";
+    }
 
     private void OnPauseButton_OnClick(object? sender, RoutedEventArgs e)
     {
-        if (_session is null) return;
-        _session.IsPaused = !_session.IsPaused;
-        PauseButton.Content = _session.IsPaused ? "Resume" : "Pause";
+        if (_messenger is null) return;
+        //_session.IsPaused = !_session.IsPaused;
+        //PauseButton.Content = _session.IsPaused ? "Resume" : "Pause";
     }
 }

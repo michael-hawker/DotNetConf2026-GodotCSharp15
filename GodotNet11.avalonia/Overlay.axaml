@@ -4,14 +4,17 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="GodotNet11.Overlay">
-    <Border Background="#B0202028"
-            CornerRadius="8"
-            Padding="12"
-            Margin="16"
-            HorizontalAlignment="Right"
-            VerticalAlignment="Top">
-        <StackPanel Spacing="8" MinWidth="160">
-            <Button x:Name="PauseButton" HorizontalAlignment="Stretch" Click="OnPauseButton_OnClick">Pause</Button>
-        </StackPanel>
-    </Border>
+    <Panel>
+        <Border Background="#B0202028"
+                CornerRadius="8"
+                Padding="12"
+                Margin="16"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top">
+            <StackPanel Spacing="8" MinWidth="160">
+                <Button x:Name="PauseButton" HorizontalAlignment="Stretch" Click="OnPauseButton_OnClick">Pause</Button>
+            </StackPanel>
+        </Border>
+        <TextBlock x:Name="LogText" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="16" />
+    </Panel>
 </UserControl>

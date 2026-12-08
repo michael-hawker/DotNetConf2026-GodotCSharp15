@@ -7,6 +7,9 @@ namespace GodotNet11;
 public partial class Main : Node2D,
 	IRecipient<ExplosionMessage>
 {
+	// Expose our Messenger from the Game Assembly to Avalonia
+	public IMessenger Messenger => StrongReferenceMessenger.Default;
+	
 	[Export] 
 	public Node2D EffectLayer { get; set; }
 	
@@ -19,6 +22,8 @@ public partial class Main : Node2D,
 	public override void _EnterTree()
 	{
 		StrongReferenceMessenger.Default.Register<ExplosionMessage>(this);
+		
+		OS.AddLogger(new CustomLogger());
 	}
 
 	public override void _ExitTree()
