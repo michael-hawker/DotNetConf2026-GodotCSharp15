@@ -5,7 +5,8 @@ using GodotNet11.Helpers;
 namespace GodotNet11;
 
 public partial class Main : Node2D,
-	IRecipient<ExplosionMessage>
+	IRecipient<ExplosionMessage>,
+	IRecipient<TogglePauseRequestMessage>
 {
 	// Expose our Messenger from the Game Assembly to Avalonia
 	public IMessenger Messenger => StrongReferenceMessenger.Default;
@@ -22,6 +23,7 @@ public partial class Main : Node2D,
 	public override void _EnterTree()
 	{
 		StrongReferenceMessenger.Default.Register<ExplosionMessage>(this);
+		StrongReferenceMessenger.Default.Register<TogglePauseRequestMessage>(this);
 		
 		OS.AddLogger(new CustomLogger());
 	}
@@ -29,6 +31,7 @@ public partial class Main : Node2D,
 	public override void _ExitTree()
 	{
 		StrongReferenceMessenger.Default.Unregister<ExplosionMessage>(this);
+		StrongReferenceMessenger.Default.Unregister<TogglePauseRequestMessage>(this);
 	}
 
 	public async void Receive(ExplosionMessage message)
@@ -74,5 +77,12 @@ public partial class Main : Node2D,
 				}
 			}
 		}
+	}
+
+	public void Receive(TogglePauseRequestMessage message)
+	{
+		var sceneTree = GetTree();
+		sceneTree.Paused = !sceneTree.Paused;
+		message.Reply(sceneTree.Paused);
 	}
 }

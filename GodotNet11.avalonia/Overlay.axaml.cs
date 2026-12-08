@@ -31,7 +31,8 @@ public partial class Overlay : UserControl
     private void OnPauseButton_OnClick(object? sender, RoutedEventArgs e)
     {
         if (_messenger is null) return;
-        //_session.IsPaused = !_session.IsPaused;
-        //PauseButton.Content = _session.IsPaused ? "Resume" : "Pause";
+        
+        var response = _messenger.Send<TogglePauseRequestMessage>();
+        PauseButton.Content = response.Response ? "Resume" : "Pause";
     }
 }
