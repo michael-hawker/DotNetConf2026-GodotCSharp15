@@ -24,6 +24,7 @@
              enabled via UseWaylandWithFallback so X11 remains the fallback. -->
         <PackageReference Include="Avalonia.Wayland" Version="$(TwoDogAvaloniaVersion)"/>
         <PackageReference Include="Avalonia.Themes.Fluent" Version="$(TwoDogAvaloniaVersion)"/>
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="$(TwoDogAvaloniaVersion)"/>
     </ItemGroup>
 
     <ItemGroup>

@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="using:GodotNet11"
+        xmlns:twodog="using:twodog"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        Width="1152" Height="720"
+        MinWidth="480" MinHeight="320"
+        x:Class="GodotNet11.MainWindow"
+        Title="GodotNet11 — Avalonia host">
+    <Panel>
+        <twodog:GodotControl x:Name="GodotView"/>
+        <!-- The controls floating over the game; shared with showcase.avalonia.browser -->
+        <local:Overlay x:Name="Hud"/>
+    </Panel>
+</Window>
