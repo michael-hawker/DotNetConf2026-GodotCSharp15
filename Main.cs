@@ -8,9 +8,6 @@ public partial class Main : Node2D,
 	IRecipient<ExplosionMessage>,
 	IRecipient<TogglePauseRequestMessage>
 {
-	// Expose our Messenger from the Game Assembly to Avalonia
-	public IMessenger Messenger => StrongReferenceMessenger.Default;
-	
 	[Export] 
 	public Node2D EffectLayer { get; set; }
 	

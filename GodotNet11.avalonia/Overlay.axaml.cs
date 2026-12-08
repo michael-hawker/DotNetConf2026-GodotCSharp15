@@ -10,17 +10,11 @@ namespace GodotNet11;
 
 public partial class Overlay : UserControl
 {    
-    private IMessenger? _messenger;
-    
     public Overlay()
     {
         InitializeComponent();
-    }
-    
-    public void Attach(IMessenger messenger)
-    {
-        _messenger = messenger;
-        _messenger.Register<LogMessage>(this, OnLogMessageReceived);
+        // TODO: Unregister
+        StrongReferenceMessenger.Default.Register<LogMessage>(this, OnLogMessageReceived);
     }
 
     private void OnLogMessageReceived(object sender, LogMessage message)
@@ -30,9 +24,7 @@ public partial class Overlay : UserControl
 
     private void OnPauseButton_OnClick(object? sender, RoutedEventArgs e)
     {
-        if (_messenger is null) return;
-        
-        var response = _messenger.Send<TogglePauseRequestMessage>();
+        var response = StrongReferenceMessenger.Default.Send<TogglePauseRequestMessage>();
         PauseButton.Content = response.Response ? "Resume" : "Pause";
     }
 }

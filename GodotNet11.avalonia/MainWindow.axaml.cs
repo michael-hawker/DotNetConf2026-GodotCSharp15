@@ -36,12 +36,6 @@ public partial class MainWindow : Window
         _session.QuitRequested += (_, _) => Close();
         GodotView.Session = _session;
         _session.Start();
-
-        // Get our main Godot Script
-        if (_session.Engine.Tree.CurrentScene is Main main)
-        {
-            Hud.Attach(main.Messenger);
-        }
     }
 
     protected override void OnClosing(WindowClosingEventArgs e)
