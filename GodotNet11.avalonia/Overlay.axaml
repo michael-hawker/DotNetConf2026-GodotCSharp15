@@ -3,6 +3,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:local="using:GodotNet11"
+             x:DataType="local:Main"
              x:Class="GodotNet11.Overlay">
     <Panel>
         <Border Background="#B0202028"
@@ -12,6 +14,7 @@
                 HorizontalAlignment="Right"
                 VerticalAlignment="Top">
             <StackPanel Spacing="8" MinWidth="160">
+                <TextBlock Text="{Binding Points, Mode=OneWay, FallbackValue=TEST}"/>
                 <Button x:Name="PauseButton" HorizontalAlignment="Stretch" Click="OnPauseButton_OnClick">Pause</Button>
             </StackPanel>
         </Border>

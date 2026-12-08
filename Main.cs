@@ -1,9 +1,11 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using Godot;
 using GodotNet11.Helpers;
 
 namespace GodotNet11;
 
+[INotifyPropertyChanged]
 public partial class Main : Node2D,
 	IRecipient<ExplosionMessage>,
 	IRecipient<TogglePauseRequestMessage>
@@ -16,6 +18,9 @@ public partial class Main : Node2D,
 	
 	[Export]
 	public PackedScene ExplosionScene { get; set; }
+	
+	[ObservableProperty]
+	public partial int Points { get; set; }
 	
 	public override void _EnterTree()
 	{
@@ -48,6 +53,8 @@ public partial class Main : Node2D,
 		}
 
 		await ToSignal(GetTree().CreateTimer(1.3f), SceneTreeTimer.SignalName.Timeout);
+
+		Points += 100;
 
 		RemoveObjectsFromLayers([message.obj1, message.obj2], [SpriteLayer, EffectLayer]);
 	}

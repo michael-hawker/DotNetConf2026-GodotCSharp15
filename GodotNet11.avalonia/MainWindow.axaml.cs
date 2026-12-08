@@ -36,6 +36,11 @@ public partial class MainWindow : Window
         _session.QuitRequested += (_, _) => Close();
         GodotView.Session = _session;
         _session.Start();
+        
+        if (_session.Engine.Tree.CurrentScene is Main gameMain)
+        {
+            Hud.AttachGame(gameMain);
+        }
     }
 
     protected override void OnClosing(WindowClosingEventArgs e)

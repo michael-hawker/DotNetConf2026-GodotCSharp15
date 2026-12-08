@@ -9,12 +9,17 @@ using twodog;
 namespace GodotNet11;
 
 public partial class Overlay : UserControl
-{    
+{
     public Overlay()
     {
         InitializeComponent();
         // TODO: Unregister
         StrongReferenceMessenger.Default.Register<LogMessage>(this, OnLogMessageReceived);
+    }
+    
+    public void AttachGame(Main gameMain)
+    {
+        DataContext = gameMain;
     }
 
     private void OnLogMessageReceived(object sender, LogMessage message)
