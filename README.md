@@ -6,7 +6,11 @@ This is a sample project built for .NET Conf 2026 demonstrating [new C#15 featur
 
 The project specifically targets .NET 8 and uses [PolySharp](https://github.com/Sergio0694/PolySharp) to demonstrate the new C#15 features as an example. The project can also just directly target .NET 11.
 
-TODO: Embed YouTube video of talk, once available
+Watch the .NET Conf video here:
+
+[![Watch the video](https://img.youtube.com/vi/SPiLKdBBuSY/mqdefault.jpg)](https://youtu.be/SPiLKdBBuSY)
+
+(See the [Avalonia](https://github.com/michael-hawker/DotNetConf2026-GodotCSharp15/tree/avalonia) branch for the follow-on Avalonia Conf talk.)
 
 ## Features Demonstrated
 
